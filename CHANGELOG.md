@@ -96,6 +96,16 @@ the following form: YYYY.0M.0D.
 ### Updated
 - Convention and Correspondence according to OSU guidelines
 
+## [2025.11.07]
+
+### Added
+- Branch for abstract-class
+- Abstract class implementation PhantomQueueSecondary.java
+- newInstance(), front(), frontTTL(), and transferFrom() methods to kernel interface
+
+### Changed
+- Kernel interface to include several methods for the sole purpose of preserving TTL for each element
+
 
 [unreleased]: https://github.com/jrg94/portfolio-project/compare/v2024.08.07...HEAD
 [2024.08.07]: https://github.com/jrg94/portfolio-project/compare/v2024.01.07...v2024.08.07
