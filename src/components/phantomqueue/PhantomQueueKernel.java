@@ -58,14 +58,6 @@ public interface PhantomQueueKernel<T> {
     void clear();
 
     /**
-     * Creates a new instance of the same type.
-     *
-     * @return new instance of this
-     * @ensures newInstance is empty and of the same type
-     */
-    PhantomQueue<T> newInstance();
-
-    /**
      * Returns the front element of the queue without removing it or affecting
      * TTL.
      *
@@ -85,14 +77,23 @@ public interface PhantomQueueKernel<T> {
     int frontTTL();
 
     /**
-     * Trasfers all elements from source to this queue preserving TTL.
+     * Transfers all elements from source to this. (Avoids erroring in kernel
+     * implementation).
      *
      * @param source
-     *            is the source queue
+     *            the source queue
      * @updates this, source
      * @requires source != this
      * @ensures this = #this * #source and source is empty
      */
     void transferFrom(PhantomQueue<T> source);
 
+    /**
+     * Creates a new instance of the same type. (Avoids erroring in kernel
+     * implementation).
+     *
+     * @return new instance of this
+     * @ensures newInstance is empt and of the same type as this
+     */
+    PhantomQueue<T> newInstance();
 }

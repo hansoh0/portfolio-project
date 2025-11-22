@@ -1,5 +1,7 @@
 package components.phantomqueue;
 
+import components.standard.Standard;
+
 /**
  * Secondary abstract class for {@code PhantomQueue}.
  *
@@ -10,7 +12,8 @@ package components.phantomqueue;
  *
  * @author Canyon Bishop | bishop.712
  */
-public abstract class PhantomQueueSecondary<T> implements PhantomQueue<T> {
+public abstract class PhantomQueueSecondary<T>
+        implements PhantomQueue<T>, Standard<PhantomQueue<T>> {
 
     /**
      * Default TTL value for elements.
@@ -128,5 +131,13 @@ public abstract class PhantomQueueSecondary<T> implements PhantomQueue<T> {
             }
         }
         return ret;
+    }
+
+    /**
+     * Needed for PhantomQueue Kernel implementation to not error. Empty
+     * implementation means it should use imported standard component.
+     */
+    @Override
+    public void transferFrom(PhantomQueue<T> source) {
     }
 }

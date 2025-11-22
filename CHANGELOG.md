@@ -8,6 +8,49 @@ the following form: YYYY.0M.0D.
 
 ## [Unreleased]
 
+## [2025.11.21]
+
+### Added
+- Branch for kernel-implementation
+- transferFrom and newInstance to kernel interface
+- PhantomQueue1L kernel implementation
+
+### Changed
+- PhantomQueueSecondary to include empty transferFrom implementation
+- PhantomQueueKernel to include interface for transferFrom and newInstance
+
+## [2025.11.07]
+
+### Added
+- Branch for abstract-class
+- Abstract class implementation PhantomQueueSecondary.java
+- newInstance(), front(), frontTTL(), and transferFrom() methods to kernel interface
+
+### Changed
+- Kernel interface to include several methods for the sole purpose of preserving TTL for each element
+
+## [2025.10.30]
+
+### Added
+- Readded interfaces & hierarchy diagram
+- Added getQueue to the abstract interface
+
+### Updated
+- Convention and Correspondence according to OSU guidelines
+
+## [2025.10.23]
+
+### Added
+- Created interfaces for PhantomQueue component
+
+### Updated
+- Changed design to include getQueue, which returns the values in queue as a string
+
+## [2025.10.09]
+
+### Added
+- Designed a proof of concept for PhantomQueue component
+
 ## [2024.12.30]
 
 - Added table-based rubrics to all 6 parts of the project
@@ -73,38 +116,6 @@ the following form: YYYY.0M.0D.
 - Created a README at the root to explain how to use the template repo
 - Created initial drafts of the six portfolio assessments
 - Added READMEs to key folders like `test` and `lib` to explain their purpose
-
-## [2025.10.09]
-
-### Added
-- Designed a proof of concept for PhantomQueue component
-
-## [2025.10.23]
-
-### Added
-- Created interfaces for PhantomQueue component
-
-### Updated
-- Changed design to include getQueue, which returns the values in queue as a string
-
-## [2025.10.30]
-
-### Added
-- Readded interfaces & hierarchy diagram
-- Added getQueue to the abstract interface
-
-### Updated
-- Convention and Correspondence according to OSU guidelines
-
-## [2025.11.07]
-
-### Added
-- Branch for abstract-class
-- Abstract class implementation PhantomQueueSecondary.java
-- newInstance(), front(), frontTTL(), and transferFrom() methods to kernel interface
-
-### Changed
-- Kernel interface to include several methods for the sole purpose of preserving TTL for each element
 
 
 [unreleased]: https://github.com/jrg94/portfolio-project/compare/v2024.08.07...HEAD
