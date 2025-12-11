@@ -8,16 +8,35 @@ the following form: YYYY.0M.0D.
 
 ## [Unreleased]
 
+## [2025.12.10]
+
+### Added
+- PhantomQueue2.java native java implementation (for testing representation)
+- test/componennts/PhantomQueue1LTest.java test fixture
+- test/components/PhantomQueueTest.java test fixture
+- Implementation for hashCode() in PhantomQueueSecondary.java
+- Use case demos in /examples
+
+### Changed
+- PhantomQueue1L.java to include transferFrom
+- equals() in PhantomQueueSecondary.java to use hashCode() method
+- getQueue() in PhantomQueueSecondary.java to include TTL for better comparison
+
 ## [2025.11.21]
 
 ### Added
 - Branch for kernel-implementation
 - transferFrom and newInstance to kernel interface
 - PhantomQueue1L kernel implementation
+- junit and hamcrest jar to /lib
 
 ### Changed
 - PhantomQueueSecondary to include empty transferFrom implementation
 - PhantomQueueKernel to include interface for transferFrom and newInstance
+- CHANGELOG.md progress tracking order
+
+### Removed
+- javadoc for overridden methods as instructed
 
 ## [2025.11.07]
 

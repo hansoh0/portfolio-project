@@ -40,7 +40,6 @@ examples of these.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
 
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
@@ -120,7 +119,31 @@ Below is further rationale/explanation for the rubric items above:
 > discuss how that representation will be restricted (i.e., by convention)
 > and interpreted (i.e., by correspondence).
 
-<!-- TODO: select a representation and explain why -->
+I chose to represent PhantomQueue as a Queue<Pair<T>> using osu components Queue1L. Pair<T> is a private inner class that stores tuples of (element, ttl). I used queue because it most closely represents the behavior needed by Phantomqueue of FIFO, and a custom pair class because it allows duplicate elements with independent TTLs.
+
+The kernel operations are simple and easily understood by naming convention alone,
+especially for someone already familiar with components Queue:
+- enqueue() : directly adds pairs to the queue
+- dequeue() : directly removes pairs from the queue
+- front() and frontTTL(): retrieves the element and ttl from the front pair of the queue, respecfully
+- tick() : is necessary for TTL management
+
+While libraries from Javas util were considered, such as its native Queue and LinkedList, its my understanding that we can only use OSU components, so thats what
+I worked with.
+
+My convention restricts the representation in a multitude of ways:
+- disallows null values throughout Queue<Pair<T>> according to the 3 deadly sins of OSU CSE philosophy
+- All TTLs must be greater than 0 if theres an expectation of it staying in the queue
+- The queue enforces FIFO
+- Duplicate pairs are allowed
+- Disallows aliasing between pairs and queues
+
+My correspondence interprets the representation as:
+- Each Pair<T> in rep is a (eleement, ttl) pair in the abstract queue
+- Queue order follows insertion order
+- The queue adheres to the sequence of unexpired pairs where ttl > 0
+- Duplicate pairs are maintained
+
 
 > To start making your kernel implementation, make a branch off of main in your
 > new repo called something like `kernel-implementation`. There are many ways to
@@ -163,8 +186,6 @@ completed the assignment.
 
 ### Changelog
 
-<!-- TODO: update CHANGELOG then delete this comment -->
-
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
 Here's what I would expect to see at the minimum:
@@ -197,8 +218,6 @@ like to accomplish that, you will need to make GitHub releases after each pull
 request merge (or at least tag your commits). This is not required.
 
 ### Submission
-
-<!-- TODO: read the submission instructions then delete this comment -->
 
 Assuming that your project is in a GitHub repo somewhere and your changes are on
 a proof-of-concept branch, then what we'll want you to do is create a pull

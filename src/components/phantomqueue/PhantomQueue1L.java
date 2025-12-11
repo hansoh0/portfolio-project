@@ -302,4 +302,19 @@ public class PhantomQueue1L<T> extends PhantomQueueSecondary<T> {
         this.rep.transferFrom(tmp);
         return newRep;
     }
+
+    @Override
+    public void transferFrom(PhantomQueue<T> source) {
+        assert source != null : "Violation of: source is not null";
+        assert source != this : "Violation of: source is not this";
+
+        this.clear();
+
+        while (source.size() > 0) {
+            int ttl = source.frontTTL();
+            T element = source.dequeue();
+
+            this.enqueue(element, ttl);
+        }
+    }
 }

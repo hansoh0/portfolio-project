@@ -50,7 +50,6 @@ course, but just knowing about them could set you up for long term success.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
 
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
@@ -141,7 +140,6 @@ to see them. If you don't like this workflow, you may try following the
 rebase strategies described [here](https://stackoverflow.com/questions/35790561/working-while-waiting-for-pending-pr)
 and [here](https://stackoverflow.com/questions/18021888/continue-working-on-a-git-branch-after-making-a-pull-request).
 
-<!-- TODO: make a new branch from main then delete this comment -->
 
 ## Assignment Tasks
 
@@ -162,6 +160,8 @@ Unlike throughout the semester, testing will not involve testing against
 a reference implementation. As a result, testing is a bit messier and will
 involve calling kernel methods to check state. For example, here is a test
 case for one of the getters in NaturalNumber:
+
+Uh oh...
 
 ```java
 @Test
@@ -307,18 +307,39 @@ Take some time to fill them out honestly.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I think this project gave a good view into developing components/libraries programmers
+will use rather than client-facing software. I think in that case, I understand
+software development at a deeper and more comprehensive manner than I did before.
+While I still know I know nothing, Im glad to have had this experience creating
+a component especially with a cybersecurity background that requires one
+to dig to the deepest level they can - I now understand the thought process behind
+why someone would design, program, and implement a library/component.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+Yes, I think the portfolio project was a great way to bridge the gap between implementor/designer
+and client giving me a deeper understanding on how programs are layered. One specific gap
+was realizing abstraction was a thing and is incredibly useful, acting like a blueprint
+for an architect. Another thing was testing, while I knew how testing worked to
+layer it into a reference representation and unit under test was incredibly new to me,
+while this project specifically said NOT to do that, my inability to read instructions
+actually felt like it was an advantage, allowing me to understand how to implement testing
+that way, why its implemented that way, and how easy and streamlined it makes things.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+Yes, actually, I think ive gained a new appreciation for it. I used several
+out-of-the box techniques to solve problems and address issues that utilized
+my cumulative knowledge over my time in uni so far. for instance, i used a decompiler
+to understand how i could better implement my component according to OSU standards,
+I used my understanding of classes to grasp the importance behind constructors not only
+in implementation but also in testing, and finally, I used my prior knowledge
+and experience to help my peers and make new friends. This has definitely changed
+my view of programming as a career, seeing it not as a drag but as a exercise of
+creativity.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -326,29 +347,46 @@ Take some time to fill them out honestly.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+Representation testing was incredibly new to me, as well as abstraction. I think
+these two I have a greater understanding on now. One point I do want to highlight
+as well is understanding design-by-contract and documentation digestion,
+going through the api was initially very daunting but now i feel very confident
+in understanding what each method needs, gives, and does.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Representation Testing
+- Design-by-contract
+- Method analysis
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+Well, honestly im not sure. I think we will only know when CTF season comes around
+and I have to go toe-to-toe with the vibe coding army however, based on my previous
+answers I think its only been an adventageous experience as understanding technology
+and software at a deeper level is what defines your ability as a security engineer.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+Well, one thing id like to do is complete more component projects, while this was
+a drag at times given the workload of other classes the idea of making something
+that could be used in other peoples software is alluring. Id like to see if i could
+implement my other component ideas, especially the self-encrypting data structure idea.
+I think, the best "mentors" i could connect with are the peers in this class; theres
+a lot of talented and passionate people in here i could learn from and that i could
+help too. I think when you stressed community, this resonated with me personally,
+as hacking especially has always been a team support. We've lost community in the
+tech space in favor of individualistic competition, and I despise that, but this
+class was an opportunity to change that idea. So, the best metors i could contact
+are right beside me in the classroom.
 
 ### Changelog
-
-<!-- TODO: update CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -384,7 +422,6 @@ request merge (or at least tag your commits). This is not required.
 
 ### Submission
 
-<!-- TODO: read the submission instructions then delete this comment -->
 
 Assuming that your project is in a GitHub repo somewhere and your changes are on
 a proof-of-concept branch, then what we'll want you to do is create a pull
