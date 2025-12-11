@@ -20,14 +20,6 @@ public abstract class PhantomQueueSecondary<T>
      */
     protected static final int DEFAULT_TTL = 5;
 
-    /**
-     * Adds {@code e} with the default TTL.
-     *
-     * @param e
-     *            the element to enqueue
-     * @requires e != null
-     * @ensures this = #this * [e with DEFAULT_TTL]
-     */
     @Override
     public void enqueue(T e) {
         assert e != null : "Violation of: e is not null";
@@ -35,24 +27,11 @@ public abstract class PhantomQueueSecondary<T>
         this.enqueue(e, DEFAULT_TTL);
     }
 
-    /**
-     * Reports whether the queue is empty.
-     *
-     * @return true if no unexpired elements remain
-     * @ensures isEmpty = (this.size() = 0)
-     */
     @Override
     public boolean isEmpty() {
         return this.size() == 0;
     }
 
-    /**
-     * Returns but does not remove the next unexpired element.
-     *
-     * @return the next unexpired element
-     * @requires this.size() > 0
-     * @ensures peek = the first unexpired element in this and this = #this
-     */
     @Override
     public T peek() {
         assert this.size() > 0 : "Violation of: this.size() > 0";
@@ -60,19 +39,11 @@ public abstract class PhantomQueueSecondary<T>
         return this.front();
     }
 
-    /**
-     * Returns a string representation of the unexpired elements in the queu
-     * from oldest to newest.
-     *
-     * @return string representation of queue elements
-     * @ensures getQueue = "<e1, e2, ...>"
-     */
     @Override
     public String getQueue() {
         StringBuilder result = new StringBuilder();
         result.append("<");
 
-        // Creating a queue to hold elements while we operate
         PhantomQueue<T> tmp = this.newInstance();
         boolean first = true;
 
@@ -87,7 +58,8 @@ public abstract class PhantomQueueSecondary<T>
                 result.append(", ");
             }
 
-            result.append(element.toString());
+            result.append("(").append(element.toString()).append(", ")
+                    .append(eTTL).append(")");
             first = false;
             tmp.enqueue(element, eTTL);
         }
@@ -97,47 +69,39 @@ public abstract class PhantomQueueSecondary<T>
         return result.toString();
     }
 
-    /**
-     * Returns a string representation of this queue.
-     *
-     * @return string representation of queue
-     * @ensures toString() = getQueue()
-     */
     @Override
     public String toString() {
         return this.getQueue();
     }
 
-    /**
-     * Reports whether queue is equal to {@code obj}.
-     *
-     * @param obj
-     *            the object to compare to queue
-     * @return true if the queues have the same elements in the same order
-     * @ensures equals = (this.toString().equals(obj.toString()))
-     */
     @Override
     public boolean equals(Object obj) {
-        // Theres most definitely a better way to do this
         boolean ret = false;
         if (obj == this) {
             ret = true;
         } else if (obj instanceof PhantomQueue<?>) {
-            // We can cast object as phantomqueue now for further checks
             PhantomQueue<?> objPhantom = (PhantomQueue<?>) obj;
             if (this.size() == objPhantom.size()
                     && this.toString().equals(objPhantom.toString())) {
-                ret = true;
+                ret = this.hashCode() == objPhantom.hashCode();
             }
         }
         return ret;
     }
 
-    /**
-     * Needed for PhantomQueue Kernel implementation to not error. Empty
-     * implementation means it should use imported standard component.
-     */
     @Override
-    public void transferFrom(PhantomQueue<T> source) {
+    public int hashCode() {
+        int ret = 1;
+        PhantomQueue<T> tmp = this.newInstance();
+
+        while (this.size() > 0) {
+            int ttl = this.frontTTL();
+            T element = this.dequeue();
+            ret = 31 * ret + element.hashCode();
+            ret = 31 * ret + ttl;
+            tmp.enqueue(element, ttl);
+        }
+        this.transferFrom(tmp);
+        return ret;
     }
 }
